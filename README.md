@@ -49,18 +49,18 @@ The main goal of this task is to optimize API performance by reducing repeated d
 
 ⚙️ Setup Instructions
 
-Clone the repo
+1.Clone the repo
 
 git clone https://github.com/your-username/task04-caching-redis.git
 cd task04-caching-redis
 
 
-Install dependencies
+2.Install dependencies
 
 npm install
 
 
-Setup environment variables
+3.Setup environment variables
 Create a .env file (use .env.example as reference):
 
 MONGO_URI=//(replace with your own MongoDB connection string (local or Atlas))
@@ -70,13 +70,13 @@ PORT=//whichever port you want Express to run on.
 
 
 
-Run Redis Server
+4.Run Redis Server
 Make sure Redis is running locally:
 
 redis-server
 
 
-Start the server
+5.Start the server
 
 npm start
 
@@ -110,43 +110,43 @@ You can import it directly into Postman and test the APIs.
 
 📊 Redis Caching Flow
 
-Client requests GET /api/users
+1. Client requests GET /api/users
 
-Server first checks Redis cache
+2. Server first checks Redis cache
 
-✅ If data exists → return from cache
+   -> ✅ If data exists → return from cache
 
-❌ If not → fetch from MongoDB → store in Redis → return response
+   -> ❌ If not → fetch from MongoDB → store in Redis → return response
 
-When new data is added, cache is invalidated/refreshed
+3. When new data is added, cache is invalidated/refreshed
 
 📷 Sample Output
 
-First Request (from MongoDB):
+-> First Request (from MongoDB):
 
-{ "message": "Data fetched from MongoDB", "data": [...] }
+   { "message": "Data fetched from MongoDB", "data": [...] }
 
 
-Second Request (from Redis):
+-> Second Request (from Redis):
 
-{ "message": "Data fetched from Redis Cache", "data": [...] }
+   { "message": "Data fetched from Redis Cache", "data": [...] }
 
 🎯 Importance of this Task
 
-Improves API speed & efficiency
+-> Improves API speed & efficiency
 
-Reduces database load
+-> Reduces database load
 
-Prepares for scalable backend systems
+-> Prepares for scalable backend systems
 
-Real-world use case of caching in production
+-> Real-world use case of caching in production
 
 🏆 Skills Gained
 
-Redis setup & integration with Node.js
+-> Redis setup & integration with Node.js
 
-Middleware-based caching in Express
+-> Middleware-based caching in Express
 
-Cache invalidation strategies
+-> Cache invalidation strategies
 
-Structuring scalable backend projects
+-> Structuring scalable backend projects
